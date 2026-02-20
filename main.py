@@ -29,7 +29,7 @@ This is a simple example that uses a recorded audio buffer. Run it via:
 Try examples like:
 - Tell me a joke (will respond with a joke)
 - What's the weather in Tokyo? (will call the `get_weather` tool and then speak)
-- Hola, como estas? (will handoff to the spanish agent)
+- कैसे हो आप? (will handoff to the hindi agent)
 """
 
 
@@ -41,11 +41,11 @@ def get_weather(city: str) -> str:
     return f"The weather in {city} is {random.choice(choices)}."
 
 
-spanish_agent = Agent(
-    name="Spanish",
-    handoff_description="A spanish speaking agent.",
+hindi_agent = Agent(
+    name="Hindi",
+    handoff_description="A hindi speaking agent.",
     instructions=prompt_with_handoff_instructions(
-        "You're speaking to a human, so be polite and concise. Speak in Spanish.",
+        "You're speaking to a human, so be polite and concise. Speak in Hindi.",
     ),
     model="gpt-5-mini",
 )
@@ -53,10 +53,10 @@ spanish_agent = Agent(
 agent = Agent(
     name="Assistant",
     instructions=prompt_with_handoff_instructions(
-        "You're speaking to a human, so be polite and concise. If the user speaks in Spanish, handoff to the spanish agent.",
+        "You're speaking to a human, so be polite and concise. If the user speaks in urdu or in hindi, handoff to the hindi agent. And only answer in hindi",
     ),
     model="gpt-5-mini",
-    handoffs=[spanish_agent],
+    handoffs=[hindi_agent],
     tools=[get_weather],
 )
 
